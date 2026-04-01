@@ -1,4 +1,4 @@
-# _Sample project_
+# IOT-Greenhouse sample
 
 (See the README.md file in the upper level 'examples' directory for more information about examples.)
 
