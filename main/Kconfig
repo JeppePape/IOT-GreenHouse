@@ -1,0 +1,35 @@
+menu "Green-house Project Configuration"
+
+config WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+
+config WIFI_PASSWORD
+    string "Wi-Fi Password"
+    default ""
+
+config MQTT_BROKER_URI
+    string "MQTT Broker URI"
+    default ""
+
+config MQTT_USERNAME
+    string "MQTT Username"
+    default ""
+
+config MQTT_PASSWORD
+    string "MQTT Password"
+    default ""
+
+config MQTT_TOPIC_TEMPERATURE
+    string "MQTT topic for temperature"
+    default "sensor/temperature"
+
+config MQTT_TOPIC_HUMIDITY
+    string "MQTT topic for humidity"
+    default "sensor/humidity"
+
+config MQTT_TOPIC_LIGHT
+    string "MQTT topic for light"
+    default "sensor/light"
+
+endmenu

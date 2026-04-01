@@ -1,0 +1,20 @@
+@startuml
+component "ESP32\n( \nprogram start\n)" as Main
+component "Wi-Fi Module\n(\nesp_wifi_connect()\nesp_mqtt_client_publish()\nrgb_led_set_color()\n)" as WiFi
+component "MQTT Client\n(Publish Data To be Visible)" as MQTT
+component "DHT11 Sensor\n(\ndht11_read_data\n)" as DHT11
+component "TSL2591 Light Sensor \n(\ntsl2591_get_lux\ntsl2591_write\ntsl2591_init\ntsl2591_read\ni2c_master_init\n)" as TSL2591
+component "RGB LED Controller\n(\nrgb_led_set_color()\nrgb_led_init\n)" as LED
+component "MQTT Broker\n(\nReceive data\nSend data to HTML Page (Client)\n)" as Broker
+component "Water Pump\n(\nwater_pump_start()\nwater_pump_stop()\nwater_pump_read_humidity()\n)" as WaterPump
+
+Main --> WiFi
+Main --> DHT11 : GPIO
+Main --> LED : GPIO
+Main <--> TSL2591 : I2C
+WiFi <..> Broker : MQTT Protocol
+Main <--> WaterPump : GPIO
+Broker ..> MQTT : MQTT Protocol
+
+
+@enduml
